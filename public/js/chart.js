@@ -13,7 +13,7 @@ function el(name, attrs = {}, text) {
 }
 
 const diamond = (x, y, r = 6) => `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`;
-const clock = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+export const clock = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 
 // A few very long lapses would flatten everything else, so the scale stops at
 // 1,000 ms and slower responses are pinned to the top edge.
@@ -47,7 +47,7 @@ export function drawChart(holder, trials, mode, scaleTrials = trials) {
   });
 
   const tickGap = top > 700 ? 200 : 100;
-  for (let rt = tickGap === 200 ? 200 : 100; rt <= top; rt += tickGap) {
+  for (let rt = tickGap; rt <= top; rt += tickGap) {
     svg.append(
       el('line', { class: 'grid', x1: MARGIN.left, x2: width - MARGIN.right, y1: y(rt), y2: y(rt) }),
       el('text', { x: MARGIN.left - 8, y: y(rt) + 4, 'text-anchor': 'end' }, rt.toLocaleString('en-US')),
@@ -151,5 +151,3 @@ export function drawLegend(holder, mode) {
     item(el('path', { class: 'limit', d: 'M0 7H22' }), `Lapse threshold, ${mode.lapseMs} ms`),
   );
 }
-
-export { clock };

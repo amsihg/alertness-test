@@ -1,10 +1,7 @@
 import { MODES } from './protocol.js';
 import { Engine } from './engine.js';
 
-// Simulated data, labelled as simulated wherever it is shown. A fixed seed
-// gives every visitor the same example, and the real engine produces it.
-
-function seeded(seed) {
+export function seeded(seed) {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -14,6 +11,7 @@ function seeded(seed) {
   };
 }
 
+// The fixed seed gives every visitor the same example.
 export function exampleSession(seed = 1) {
   const mode = MODES.standard;
   const frameMs = 1000 / 60;

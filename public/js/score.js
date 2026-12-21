@@ -37,7 +37,6 @@ export function score(trials, mode) {
   };
 }
 
-// Median reaction time in equal slices of the session, for the chart line.
 export function medianByStep(trials, mode) {
   const steps = [];
   for (let from = 0; from < mode.durationMs; from += mode.chartStepMs) {

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MODES, intervalStream } from '../public/js/protocol.js';
 import { Engine } from '../public/js/engine.js';
+import { seeded } from '../public/js/example.js';
 import { score } from '../public/js/score.js';
 
 const FRAME = 1000 / 60;
@@ -33,16 +34,6 @@ function harness(mode = MODES.standard, random = seeded(1)) {
       engine.press(at, input);
       engine.release(at + hold);
     },
-  };
-}
-
-function seeded(seed) {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let x = Math.imul(a ^ (a >>> 15), 1 | a);
-    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
-    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
   };
 }
 

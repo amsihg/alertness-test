@@ -40,8 +40,7 @@ class Tone {
   }
 }
 
-// Runs one test in the full-screen dialog. Resolves with a session, or with
-// a reason when the test did not finish.
+// Resolves with a session, or with a reason if the test didn't finish.
 export function runTest(modeId) {
   const mode = MODES[modeId];
   const stage = $('stage');

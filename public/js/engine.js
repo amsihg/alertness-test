@@ -1,14 +1,7 @@
 import { FALSE_START_MS, TIMEOUT_MS, FEEDBACK_MS, HELD_MS, intervalStream } from './protocol.js';
 
-// The engine never reads a clock. The page passes in frame and input
-// timestamps, which lets the tests replay a whole session with exact times.
-//
-// Phases: wait   -> interval running, nothing on screen
-//         drawn  -> counter drawn, not yet on the display
-//         on     -> counter visible, clock running
-//         held   -> button held too long, waiting for release
-//         done
-
+// Takes frame and input timestamps instead of reading a clock, so the tests can
+// replay a whole session with exact times.
 export class Engine {
   constructor(mode, { random = Math.random } = {}) {
     this.mode = mode;
@@ -33,7 +26,6 @@ export class Engine {
     this.onsetAt = null;
   }
 
-  // Call once per animation frame with that frame's timestamp.
   frame(t) {
     if (this.phase === 'idle' || this.phase === 'done') return;
 
@@ -95,7 +87,6 @@ export class Engine {
     return trial;
   }
 
-  // What the screen should show at time t.
   view(t) {
     if (this.phase === 'held') return { kind: 'held' };
     if (this.phase === 'drawn') return { kind: 'counter', ms: 0 };

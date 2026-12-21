@@ -1,8 +1,6 @@
 import { MODES } from './protocol.js';
 import { score, firstAndLastThird } from './score.js';
 
-// Only sessions of the same length can be compared, so a session needs at
-// least one other of its kind.
 export const comparable = (sessions) =>
   sessions.filter((a) => sessions.some((b) => b !== a && b.mode === a.mode));
 
