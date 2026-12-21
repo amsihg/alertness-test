@@ -4,7 +4,7 @@ A browser version of the Psychomotor Vigilance Task (PVT), the reaction-time tes
 
 ## Why I built it
 
-Operator fatigue is a serious problem in defense, and the best tool for measuring it is a simple reaction-time test that usually lives in a lab. I built this to understand that test by implementing it myself, down to the timing.
+Operator fatigue is a serious problem in defense, and one of the most widely used tools for measuring it is a simple reaction-time test that usually lives in a lab. I built this to learn how that test works, down to how a browser times a key press.
 
 ## The test
 
