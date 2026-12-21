@@ -1,0 +1,16 @@
+{
+  "name": "alertness-test",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser version of the Psychomotor Vigilance Task, the reaction-time test used to measure fatigue.",
+  "license": "MIT",
+  "author": "Gabriel Amsih (https://gabrielamsih.com)",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
