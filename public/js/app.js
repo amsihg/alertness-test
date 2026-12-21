@@ -26,12 +26,12 @@ const when = (session) => new Date(session.startedAt).toLocaleString('en-US', {
 
 function metricRows(s, mode) {
   return [
-    ['Median reaction time', ms(s.median), 'ms', 'Your middle response.'],
+    ['Median reaction time', ms(s.median), 'ms', 'Half your responses were faster and half slower.'],
     ['Response speed', s.speed.toFixed(2), 'per second', 'Mean reciprocal reaction time. Higher is faster.'],
     ['Lapses', s.lapses, `of ${s.valid}`, `Responses of ${mode.lapseMs} ms or slower.`],
     ['False starts', s.falseStarts, '', 'Pressed with no counter showing, or under 100 ms.'],
     ['Fastest 10%', ms(s.fastest), 'ms', `Average of your fastest ${plural(s.tenth, 'response')}.`],
-    ['Slowest 10%', ms(s.slowest), 'ms', `Average of your slowest ${plural(s.tenth, 'response')}, or ${s.slowestSpeed.toFixed(2)} per second as a mean reciprocal.`],
+    ['Slowest 10%', ms(s.slowest), 'ms', `Average of your slowest ${plural(s.tenth, 'response')} (${s.slowestSpeed.toFixed(2)} per second).`],
   ];
 }
 
@@ -40,12 +40,12 @@ function trendText(session, mode) {
   if (first === null || last === null) return '';
   const gap = Math.round(last) - Math.round(first);
   const minutes = mode.durationMs / 60000;
-  const change = gap === 0 ? 'no change' : `${Math.abs(gap)} ms ${gap > 0 ? 'slower' : 'faster'}`;
   const span = minutes === 3 ? ['first minute', 'last minute'] : ['first third', 'last third'];
-  return `The median went from ${ms(first)} ms in the ${span[0]} to ${ms(last)} ms in the ${span[1]}: ${change}. ` +
+  if (gap === 0) return `The median was ${ms(first)} ms in both the ${span[0]} and the ${span[1]}.`;
+  return `The median went from ${ms(first)} ms in the ${span[0]} to ${ms(last)} ms in the ${span[1]}, ` +
     (gap > 0
-      ? 'Slowing during a test can be a sign of fatigue, but one session is not proof of it.'
-      : 'One session is not enough to judge fatigue.');
+      ? `${gap} ms slower. Tiredness can cause that, but one session can't show that it did.`
+      : `${-gap} ms faster.`);
 }
 
 function timingText(session) {
@@ -73,7 +73,7 @@ function showSession(session) {
 
   $('result-title').textContent = isExample ? 'Example result' : 'Your result';
   $('result-note').textContent = isExample
-    ? 'This is simulated data from a 10-minute test, not a real person. It shows what you get at the end. Your own result will replace it.'
+    ? 'Simulated data for a 10-minute test. Your own result replaces it when you finish a test.'
     : `${mode.name}, ${when(session)}.`;
 
   $('metrics').replaceChildren(...metricRows(s, mode).map(([name, value, unit, what]) => make('div', {},
@@ -96,14 +96,10 @@ function showSession(session) {
 
 function showHistory() {
   const sessions = byDate(history.sessions);
-  $('sessions').hidden = $('history-actions').hidden = sessions.length === 0;
-  let note = sessions.length
-    ? 'Saved only in this browser. Compare sessions of the same length, taken on the same device.'
-    : 'You have not finished a test yet. Your results will be listed here and saved only in this browser.';
-  if (!history.persistent) {
-    note = 'This browser is blocking or out of storage, so new results will be lost when you close the page. Download them as CSV to keep them.';
-  }
-  $('history-note').textContent = note;
+  $('history').hidden = $('history-link').hidden = sessions.length === 0;
+  $('history-note').textContent = history.persistent
+    ? 'Saved only in this browser.'
+    : "This browser won't store new results, so they'll be lost when you close the page. Download them as CSV to keep them.";
 
   $('session-rows').replaceChildren(...sessions.map((session) => {
     const mode = MODES[session.mode];
@@ -131,7 +127,7 @@ function showHistory() {
           history.remove(session.id);
           if (current === session || current.id === session.id) showSession(example);
           showHistory();
-          $('history-title').focus();
+          focusHistory();
         })),
       ),
     );
@@ -141,11 +137,10 @@ function showHistory() {
 
 function fillPicker(select, sessions, chosen) {
   select.replaceChildren(...sessions.map((s) => make('option', {
-    value: s.id, textContent: `${when(s)}, ${MODES[s.mode].durationMs / 60000} minutes`, selected: s === chosen,
+    value: s.id, textContent: `${when(s)}, ${MODES[s.mode].durationMs / 60000} min`, selected: s === chosen,
   })));
 }
 
-// Starts with the two latest sessions of the same length, older one first.
 function showCompare(firstId, secondId) {
   const sessions = byDate(comparable(history.sessions));
   $('compare').hidden = sessions.length === 0;
@@ -162,8 +157,8 @@ function showCompare(firstId, secondId) {
   fillPicker($('second-session'), others, pair[1]);
   const [a, b] = pair.map((s) => s.input);
   $('compare-note').textContent = a && b && a !== b
-    ? 'These sessions used different inputs, which changes the timing delay. Part of the difference may come from that.'
-    : 'Two sessions can differ by chance, so look for a pattern over several. Compare sessions taken on the same device.';
+    ? 'You used a different input in each session, which changes the timing delay and may explain part of the difference.'
+    : 'Two sessions can differ by chance. A different device or browser changes the scores too.';
   $('compare-rows').replaceChildren(...compareRows(...pair).map((r) => make('tr', {},
     Object.assign(make('th', { textContent: r.name }), { scope: 'row' }),
     make('td', { className: 'num', textContent: r.first }),
@@ -181,8 +176,8 @@ function drawPair() {
 }
 
 // Deleting takes a second press on the same button instead of a pop-up.
-// Pressing or focusing anything else resets it. Blur is no use here: Safari
-// moves focus off a button as soon as it is clicked.
+// Pressing or focusing anything else resets it. Blur doesn't work: Safari moves
+// focus off a button as soon as it is clicked.
 function confirmThen(button, question, action) {
   if (button.dataset.armed) return action();
   const original = button.textContent;
@@ -201,6 +196,11 @@ function confirmThen(button, question, action) {
   };
   document.addEventListener('pointerdown', reset);
   document.addEventListener('focusin', reset);
+}
+
+// The history section is hidden once its last session is deleted.
+function focusHistory() {
+  $($('history').hidden ? 'result-title' : 'history-title').focus();
 }
 
 function goTo(id) {
@@ -246,11 +246,11 @@ $('download-session').addEventListener('click', () => {
   download(`alertness-${current.mode}-${stamp}.csv`, sessionCsv(current));
 });
 $('download-history').addEventListener('click', () => download('alertness-history.csv', historyCsv(history.sessions)));
-$('clear-history').addEventListener('click', (event) => confirmThen(event.currentTarget, 'Confirm: delete everything', () => {
+$('clear-history').addEventListener('click', (event) => confirmThen(event.currentTarget, 'Confirm delete all', () => {
   history.clear();
   if (current !== example) showSession(example);
   showHistory();
-  $('history-title').focus();
+  focusHistory();
 }));
 
 $('first-session').addEventListener('change', (event) => showCompare(event.target.value, $('second-session').value));
@@ -268,7 +268,7 @@ function redrawOnResize(holder, draw) {
 redrawOnResize($('chart'), () => drawChart($('chart'), current.trials, MODES[current.mode]));
 redrawOnResize($('first-chart'), drawPair);
 
-$('result').hidden = $('history').hidden = false;
+$('result').hidden = false;
 const [latest] = byDate(history.sessions);
 showSession(latest ?? example);
 showHistory();

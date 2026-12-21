@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Alertness Test | Gabriel Amsih</title>
+<title>Alertness test | Gabriel Amsih</title>
 <meta name="description" content="A browser version of the Psychomotor Vigilance Task, the reaction-time test used to measure fatigue. Results stay in your browser.">
 <link rel="canonical" href="https://alert.gabrielamsih.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Alertness Test">
+<meta property="og:title" content="Alertness test">
 <meta property="og:description" content="A browser version of the Psychomotor Vigilance Task, the reaction-time test used to measure fatigue.">
 <meta property="og:url" content="https://alert.gabrielamsih.com/">
 <meta property="og:image" content="https://alert.gabrielamsih.com/og-image.png">
@@ -27,7 +27,7 @@
   <a class="mark" href="https://gabrielamsih.com">Gabriel Amsih</a>
   <nav aria-label="Sections">
     <a href="#result">Result</a>
-    <a href="#history">History</a>
+    <a href="#history" id="history-link" hidden>History</a>
     <a href="#about">About</a>
   </nav>
 </header>
@@ -35,19 +35,19 @@
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="title">
     <h1 id="title">Alertness test</h1>
-    <p class="accent">How fast do you respond, and how steadily?</p>
-    <p class="lead">A counter appears at random moments. Press the space bar or tap the screen as soon as you see it. This is my browser version of the Psychomotor Vigilance Task, the reaction-time test that sleep researchers, NASA and the military use to measure fatigue.</p>
+    <p class="accent">The Psychomotor Vigilance Task, in a browser.</p>
+    <p class="lead">Sleep researchers use this reaction-time test to measure fatigue. A counter appears at random moments, and you press the space bar or tap the screen as soon as you see it.</p>
 
     <div class="modes">
       <div class="mode">
         <h2>3 minutes</h2>
-        <p>The brief version, known as the PVT-B. You respond about 65 times, with 1 to 4 seconds between counters.</p>
-        <button class="btn solid" type="button" data-start="brief">Start the 3-minute test</button>
+        <p>The brief version (PVT-B). A counter every 1 to 4 seconds, about 65 in all.</p>
+        <button class="btn solid" type="button" data-start="brief">Start 3-minute test</button>
       </div>
       <div class="mode">
         <h2>10 minutes</h2>
-        <p>The standard version, and the more sensitive one. You respond about 95 times, with 2 to 10 seconds between counters.</p>
-        <button class="btn" type="button" data-start="standard">Start the 10-minute test</button>
+        <p>The standard version, which detects sleep loss better. A counter every 2 to 10 seconds, about 95 in all.</p>
+        <button class="btn solid" type="button" data-start="standard">Start 10-minute test</button>
       </div>
     </div>
     <p class="notice" id="notice" role="status"></p>
@@ -60,7 +60,7 @@
 
     <dl class="metrics" id="metrics"></dl>
 
-    <h3 id="chart-title">Reaction time across the session</h3>
+    <h3>Reaction time across the session</h3>
     <p class="note" id="trend"></p>
     <div class="legend" id="legend" aria-hidden="true"></div>
     <div class="chart" id="chart"></div>
@@ -82,7 +82,7 @@
   <section class="sec" id="history" aria-labelledby="history-title" hidden>
     <h2 id="history-title" tabindex="-1">Your history</h2>
     <p class="note" id="history-note"></p>
-    <table class="sessions" id="sessions" hidden>
+    <table class="sessions">
       <thead>
         <tr>
           <th scope="col">Date</th><th scope="col">Test</th>
@@ -93,7 +93,7 @@
       </thead>
       <tbody id="session-rows"></tbody>
     </table>
-    <div class="actions" id="history-actions" hidden>
+    <div class="actions">
       <button class="btn" type="button" id="download-history">Download history as CSV</button>
       <button class="btn" type="button" id="clear-history">Delete all history</button>
     </div>
@@ -119,28 +119,27 @@
   <section class="sec split" id="about" aria-labelledby="about-title">
     <h2 id="about-title">About this test</h2>
     <div class="prose">
-      <h3>What the PVT is</h3>
-      <p>The Psychomotor Vigilance Task measures sustained attention. There is almost nothing to learn and no right answer to work out, so your score reflects how alert you are more than how skilled you are. David Dinges and John Powell introduced it in 1985. A version of the 3-minute test has run on the International Space Station, where it gave astronauts feedback on their own performance <a href="#source-2">[2]</a>. The US Army has published its own PC version for research <a href="#source-6">[6]</a>.</p>
+      <h3>The PVT</h3>
+      <p>The Psychomotor Vigilance Task measures how well you keep paying attention. David Dinges and John Powell introduced it in 1985. There's almost nothing to learn, so the same person can take it many times and compare the scores. A version of the 3-minute test has run on the International Space Station, where it gave astronauts feedback on their own performance <a href="#source-2">[2]</a>.</p>
 
-      <h3>Why fatigue matters</h3>
-      <p>Tired people do not just slow down evenly. They respond normally for a while and then miss something for half a second or more. Researchers call that a lapse, and lapses are a risk in any task that needs constant attention, such as driving <a href="#source-1">[1]</a>. In sleep loss studies, PVT performance starts to fall after about 16 hours awake <a href="#source-1">[1]</a>.</p>
+      <h3>Lapses</h3>
+      <p>Tired people respond normally for a while and then miss something for half a second or more. Researchers call that a lapse. It's a risk in any task that needs constant attention, such as driving <a href="#source-1">[1]</a>. In sleep loss studies, PVT scores start to fall after about 16 hours awake <a href="#source-1">[1]</a>.</p>
+      <p>A response counts as a lapse at 500 ms in the 10-minute test and 355 ms in the 3-minute test. If you don't respond for 30 seconds, the counter stops, a sound plays, and that's a lapse too.</p>
 
-      <h3>What the results mean</h3>
-      <p><strong>Median reaction time</strong> is your middle response. One very slow response barely moves it.</p>
-      <p><strong>Response speed</strong> is the mean reciprocal reaction time: each time is turned into responses per second, then averaged. It picks up small amounts of slowing and keeps a few long lapses from taking over the result. In the study that compared ten PVT measures, it was among the most sensitive to sleep loss <a href="#source-1">[1]</a>.</p>
-      <p><strong>Lapses</strong> are responses of 500 ms or slower in the 10-minute test, and 355 ms or slower in the 3-minute test. If you do not respond for 30 seconds, the counter stops and a sound plays. That counts as a lapse too.</p>
-      <p><strong>False starts</strong> are presses with no counter on the screen, or faster than 100 ms, which is too fast to be a response to what you saw.</p>
-      <p>The two tests use different timing, and a study of 83 adults found that their scores often do not move together <a href="#source-5">[5]</a>. Compare 3-minute sessions with 3-minute sessions and 10-minute sessions with 10-minute sessions.</p>
+      <h3>Reading your result</h3>
+      <p>One very slow response barely moves the median. Response speed turns each reaction time into responses per second and averages those, so it picks up small amounts of slowing without a few long lapses taking over. In a comparison of ten PVT measures, it was among the most sensitive to sleep loss <a href="#source-1">[1]</a>.</p>
+      <p>A press under 100 ms is a false start, because that's too fast to be a reaction to the counter.</p>
+      <p>In a study of 83 adults, scores on the 3-minute and 10-minute tests often didn't move together <a href="#source-5">[5]</a>, so only compare sessions of the same length.</p>
 
-      <h3>How accurate the timing is</h3>
-      <p>The test uses the browser's high-resolution clock and starts timing when the screen refreshes with the counter on it. It cannot see the delay added by your display, keyboard or touchscreen. Studies that pressed keys and screens with a machine found that browsers overstate reaction times by about 58 to 133 ms on average, depending on the device and browser <a href="#source-3">[3]</a>. A research-grade PVT should be within 5 ms <a href="#source-4">[4]</a>. Your scores here will run slower than laboratory scores, and you may see more lapses, most of all in the 3-minute test.</p>
-      <p>That delay stays fairly steady on one device, so your scores compare best with your own earlier scores on the same device, in the same browser, using the same input. I do not show reference ranges, because no published values were measured on a setup like yours.</p>
+      <h3>Timing error</h3>
+      <p>The clock starts when the screen refreshes with the counter on it. It can't see the delay added by your display, keyboard or touchscreen. When researchers pressed keys and screens with a machine, browsers overstated reaction times by about 58 to 133 ms on average, depending on the device and browser <a href="#source-3">[3]</a>. A research-grade PVT should be within 5 ms <a href="#source-4">[4]</a>. Your scores here will be slower than lab scores, and you may see extra lapses, mostly in the 3-minute test.</p>
+      <p>The delay stays fairly steady on one device, so compare your scores with your own earlier ones from the same device and browser. I don't show reference ranges because I found no published values measured on a setup like this.</p>
 
-      <h3>What this test cannot tell you</h3>
-      <p>This is not a medical or diagnostic tool. It cannot tell you whether you are fit to drive, fly, work or operate equipment, and it cannot detect a sleep disorder. Caffeine, distraction, time of day and your device can all change the result. If you feel too tired to do something safely, trust that over any score. If tiredness is a regular problem, talk to a doctor.</p>
+      <h3>Limits</h3>
+      <p>This isn't a medical test. It can't tell you whether you're fit to drive or work, and it can't detect a sleep disorder. Caffeine and the time of day can change your score. If you feel too tired to drive, don't, whatever the score says. If you're often tired, see a doctor.</p>
 
       <h3>Your data</h3>
-      <p>Results are saved only in this browser. Nothing is sent anywhere, and there are no accounts, cookies or analytics. Clearing your browser data deletes your history, so download it first if you want to keep it.</p>
+      <p>Results are saved in this browser and never sent anywhere. The site has no accounts, cookies or analytics. Clearing your browser data deletes your history, so download it first if you want to keep it.</p>
 
       <h3>Sources</h3>
       <ol class="sources">
@@ -149,28 +148,23 @@
         <li id="source-3">Pronk T, Wiers RW, Molenkamp B, Murre J. Mental chronometry in the pocket? Timing accuracy of web applications on touchscreen and keyboard devices. <cite>Behavior Research Methods</cite>. 2020;52(3):1371-1382. <a href="https://doi.org/10.3758/s13428-019-01321-2">doi:10.3758/s13428-019-01321-2</a></li>
         <li id="source-4">Basner M, Moore TM, Nasrini J, Gur RC, Dinges DF. Response speed measurements on the psychomotor vigilance test: how precise is precise enough? <cite>Sleep</cite>. 2021;44(1):zsaa121. <a href="https://doi.org/10.1093/sleep/zsaa121">doi:10.1093/sleep/zsaa121</a></li>
         <li id="source-5">Antler CA, Yamazaki EM, Casale CE, Brieva TE, Goel N. The 3-minute psychomotor vigilance test demonstrates inadequate convergent validity relative to the 10-minute psychomotor vigilance test across sleep loss and recovery. <cite>Frontiers in Neuroscience</cite>. 2022;16:815697. <a href="https://doi.org/10.3389/fnins.2022.815697">doi:10.3389/fnins.2022.815697</a></li>
-        <li id="source-6">Khitrov MY, Laxminarayan S, Thorsley D, et al. PC-PVT: a platform for psychomotor vigilance task testing, analysis, and prediction. <cite>Behavior Research Methods</cite>. 2014;46(1):140-147. <a href="https://doi.org/10.3758/s13428-013-0339-9">doi:10.3758/s13428-013-0339-9</a></li>
       </ol>
-      <p>Every rule, and every decision I had to make myself, is in the <a href="https://github.com/amsihg/alertness-test/blob/main/PROTOCOL.md">protocol notes</a>.</p>
+      <p>The full rules, and the choices I made where the papers leave a gap, are in the <a href="https://github.com/amsihg/alertness-test/blob/main/PROTOCOL.md">protocol notes</a>.</p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <a href="https://gabrielamsih.com">Built by Gabriel Amsih</a>
-  <a href="https://github.com/amsihg/alertness-test">Source code on GitHub</a>
+  <a href="https://gabrielamsih.com">gabrielamsih.com</a>
+  <a href="https://github.com/amsihg/alertness-test">Source code</a>
 </footer>
 
 <dialog class="stage" id="stage" aria-labelledby="stage-title" tabindex="-1">
   <div class="ready" id="ready">
     <h2 id="stage-title">3-minute test</h2>
-    <ul>
-      <li>Press the <strong>space bar</strong> or <strong>tap anywhere</strong> as soon as the counter appears.</li>
-      <li>Do not press early. That counts as a false start.</li>
-      <li>Use the same finger each time, and let go after each press.</li>
-      <li>Sit somewhere quiet and keep this page in view. Leaving it stops the test and saves nothing.</li>
-      <li>Keep the sound on low. A tone plays if you do not respond for 30 seconds.</li>
-    </ul>
+    <p>Press the space bar or tap anywhere as soon as the counter appears. Use the same finger each time and let go after each press. Pressing before the counter appears is a false start.</p>
+    <p>Sit somewhere quiet and keep this page in view. If you leave it, the test stops and nothing is saved.</p>
+    <p>Keep the sound on low. A tone plays if you don't respond for 30 seconds.</p>
     <div class="actions">
       <button class="btn solid" type="button" id="begin">Begin</button>
       <button class="btn" type="button" id="cancel">Cancel</button>
