@@ -20,14 +20,15 @@ for (const line of rules.slice(rules.indexOf('/*') + 1)) {
 }
 
 createServer(async (request, response) => {
-  const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
-  const send = (status, file, body) =>
-    response.writeHead(status, { ...headers, 'Content-Type': types[extname(file)] ?? 'application/octet-stream' }).end(body);
-  const file = join(root, path.endsWith('/') ? `${path}index.html` : path);
+  const send = async (status, path) => {
+    const body = await readFile(join(root, path));
+    response.writeHead(status, { ...headers, 'Content-Type': types[extname(path)] ?? 'application/octet-stream' }).end(body);
+  };
   try {
+    const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
     if (path === '/_headers') throw new Error('not public');
-    send(200, file, await readFile(file));
+    await send(200, path.endsWith('/') ? `${path}index.html` : path);
   } catch {
-    send(404, '.html', await readFile(join(root, '404.html')));
+    await send(404, '404.html');
   }
-}).listen(port, () => console.log(`http://localhost:${port}`));
+}).listen(port, 'localhost', () => console.log(`http://localhost:${port}`));
