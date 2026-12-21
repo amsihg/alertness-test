@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alertness Test | Gabriel Amsih</title>
+<meta name="description" content="A browser version of the Psychomotor Vigilance Task, the reaction-time test used to measure fatigue. Results stay in your browser.">
+<link rel="canonical" href="https://alert.gabrielamsih.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alertness Test">
+<meta property="og:description" content="A browser version of the Psychomotor Vigilance Task, the reaction-time test used to measure fatigue.">
+<meta property="og:url" content="https://alert.gabrielamsih.com/">
+<meta property="og:image" content="https://alert.gabrielamsih.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="module" src="/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="https://gabrielamsih.com">Gabriel Amsih</a>
+  <nav aria-label="Sections">
+    <a href="#result">Result</a>
+    <a href="#history">History</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">Alertness test</h1>
+    <p class="accent">How fast do you respond, and how steadily?</p>
+    <p class="lead">A counter appears at random moments. Press the space bar or tap the screen as soon as you see it. This is my browser version of the Psychomotor Vigilance Task, the reaction-time test that sleep researchers, NASA and the military use to measure fatigue.</p>
+
+    <div class="modes">
+      <div class="mode">
+        <h2>3 minutes</h2>
+        <p>The brief version, known as the PVT-B. You respond about 65 times, with 1 to 4 seconds between counters.</p>
+        <button class="btn solid" type="button" data-start="brief">Start the 3-minute test</button>
+      </div>
+      <div class="mode">
+        <h2>10 minutes</h2>
+        <p>The standard version, and the more sensitive one. You respond about 95 times, with 2 to 10 seconds between counters.</p>
+        <button class="btn" type="button" data-start="standard">Start the 10-minute test</button>
+      </div>
+    </div>
+    <p class="notice" id="notice" role="status"></p>
+    <noscript><p class="notice">The test needs JavaScript. The description below works without it.</p></noscript>
+  </section>
+
+  <section class="sec" id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1">Example result</h2>
+    <p class="note" id="result-note"></p>
+
+    <dl class="metrics" id="metrics"></dl>
+
+    <h3 id="chart-title">Reaction time across the session</h3>
+    <p class="note" id="trend"></p>
+    <div class="legend" id="legend" aria-hidden="true"></div>
+    <div class="chart" id="chart"></div>
+
+    <p class="note" id="timing-note"></p>
+    <div class="actions">
+      <button class="btn" type="button" id="download-session">Download this session as CSV</button>
+      <button class="btn" type="button" id="show-example" hidden>Show the example</button>
+    </div>
+    <details>
+      <summary>Every reaction time in this session</summary>
+      <table class="trials">
+        <thead><tr><th scope="col">Trial</th><th scope="col">Time shown</th><th scope="col">Result</th><th scope="col" class="num">Reaction time</th></tr></thead>
+        <tbody id="trials"></tbody>
+      </table>
+    </details>
+  </section>
+
+  <section class="sec" id="history" aria-labelledby="history-title" hidden>
+    <h2 id="history-title" tabindex="-1">Your history</h2>
+    <p class="note" id="history-note"></p>
+    <table class="sessions" id="sessions" hidden>
+      <thead>
+        <tr>
+          <th scope="col">Date</th><th scope="col">Test</th>
+          <th scope="col" class="num">Median</th><th scope="col" class="num">Speed</th>
+          <th scope="col" class="num">Lapses</th><th scope="col" class="num">False starts</th>
+          <th scope="col"><span class="hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody id="session-rows"></tbody>
+    </table>
+    <div class="actions" id="history-actions" hidden>
+      <button class="btn" type="button" id="download-history">Download history as CSV</button>
+      <button class="btn" type="button" id="clear-history">Delete all history</button>
+    </div>
+  </section>
+
+  <section class="sec split" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About this test</h2>
+    <div class="prose">
+      <h3>What the PVT is</h3>
+      <p>The Psychomotor Vigilance Task measures sustained attention. There is almost nothing to learn and no right answer to work out, so your score reflects how alert you are more than how skilled you are. David Dinges and John Powell introduced it in 1985. A version of the 3-minute test has run on the International Space Station, where it gave astronauts feedback on their own performance <a href="#source-2">[2]</a>. The US Army has published its own PC version for research <a href="#source-6">[6]</a>.</p>
+
+      <h3>Why fatigue matters</h3>
+      <p>Tired people do not just slow down evenly. They respond normally for a while and then miss something for half a second or more. Researchers call that a lapse, and lapses are a risk in any task that needs constant attention, such as driving <a href="#source-1">[1]</a>. In sleep loss studies, PVT performance starts to fall after about 16 hours awake <a href="#source-1">[1]</a>.</p>
+
+      <h3>What the results mean</h3>
+      <p><strong>Median reaction time</strong> is your middle response. One very slow response barely moves it.</p>
+      <p><strong>Response speed</strong> is the mean reciprocal reaction time: each time is turned into responses per second, then averaged. It picks up small amounts of slowing and keeps a few long lapses from taking over the result. In the study that compared ten PVT measures, it was among the most sensitive to sleep loss <a href="#source-1">[1]</a>.</p>
+      <p><strong>Lapses</strong> are responses of 500 ms or slower in the 10-minute test, and 355 ms or slower in the 3-minute test. If you do not respond for 30 seconds, the counter stops and a sound plays. That counts as a lapse too.</p>
+      <p><strong>False starts</strong> are presses with no counter on the screen, or faster than 100 ms, which is too fast to be a response to what you saw.</p>
+      <p>The two tests use different timing, and a study of 83 adults found that their scores often do not move together <a href="#source-5">[5]</a>. Compare 3-minute sessions with 3-minute sessions and 10-minute sessions with 10-minute sessions.</p>
+
+      <h3>How accurate the timing is</h3>
+      <p>The test uses the browser's high-resolution clock and starts timing when the screen refreshes with the counter on it. It cannot see the delay added by your display, keyboard or touchscreen. Studies that pressed keys and screens with a machine found that browsers overstate reaction times by about 58 to 133 ms on average, depending on the device and browser <a href="#source-3">[3]</a>. A research-grade PVT should be within 5 ms <a href="#source-4">[4]</a>. Your scores here will run slower than laboratory scores, and you may see more lapses, most of all in the 3-minute test.</p>
+      <p>That delay stays fairly steady on one device, so your scores compare best with your own earlier scores on the same device, in the same browser, using the same input. I do not show reference ranges, because no published values were measured on a setup like yours.</p>
+
+      <h3>What this test cannot tell you</h3>
+      <p>This is not a medical or diagnostic tool. It cannot tell you whether you are fit to drive, fly, work or operate equipment, and it cannot detect a sleep disorder. Caffeine, distraction, practice and your device all change the result. If you feel too tired to do something safely, trust that over any score. If tiredness is a regular problem, talk to a doctor.</p>
+
+      <h3>Your data</h3>
+      <p>Results are saved only in this browser. Nothing is sent anywhere, and there are no accounts, cookies or analytics. Clearing your browser data deletes your history, so download it first if you want to keep it.</p>
+
+      <h3>Sources</h3>
+      <ol class="sources">
+        <li id="source-1">Basner M, Dinges DF. Maximizing sensitivity of the psychomotor vigilance test (PVT) to sleep loss. <cite>Sleep</cite>. 2011;34(5):581-591. <a href="https://doi.org/10.1093/sleep/34.5.581">doi:10.1093/sleep/34.5.581</a></li>
+        <li id="source-2">Basner M, Mollicone D, Dinges DF. Validity and sensitivity of a brief psychomotor vigilance test (PVT-B) to total and partial sleep deprivation. <cite>Acta Astronautica</cite>. 2011;69(11-12):949-959. <a href="https://doi.org/10.1016/j.actaastro.2011.07.015">doi:10.1016/j.actaastro.2011.07.015</a></li>
+        <li id="source-3">Pronk T, Wiers RW, Molenkamp B, Murre J. Mental chronometry in the pocket? Timing accuracy of web applications on touchscreen and keyboard devices. <cite>Behavior Research Methods</cite>. 2020;52(3):1371-1382. <a href="https://doi.org/10.3758/s13428-019-01321-2">doi:10.3758/s13428-019-01321-2</a></li>
+        <li id="source-4">Basner M, Moore TM, Nasrini J, Gur RC, Dinges DF. Response speed measurements on the psychomotor vigilance test: how precise is precise enough? <cite>Sleep</cite>. 2021;44(1):zsaa121. <a href="https://doi.org/10.1093/sleep/zsaa121">doi:10.1093/sleep/zsaa121</a></li>
+        <li id="source-5">Antler CA, Yamazaki EM, Casale CE, Brieva TE, Goel N. The 3-minute psychomotor vigilance test demonstrates inadequate convergent validity relative to the 10-minute psychomotor vigilance test across sleep loss and recovery. <cite>Frontiers in Neuroscience</cite>. 2022;16:815697. <a href="https://doi.org/10.3389/fnins.2022.815697">doi:10.3389/fnins.2022.815697</a></li>
+        <li id="source-6">Khitrov MY, Laxminarayan S, Thorsley D, et al. PC-PVT: a platform for psychomotor vigilance task testing, analysis, and prediction. <cite>Behavior Research Methods</cite>. 2014;46(1):140-147. <a href="https://doi.org/10.3758/s13428-013-0339-9">doi:10.3758/s13428-013-0339-9</a></li>
+      </ol>
+      <p>Every rule, and every decision I had to make myself, is in the <a href="https://github.com/amsihg/alertness-test/blob/main/PROTOCOL.md">protocol notes</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a href="https://gabrielamsih.com">Built by Gabriel Amsih</a>
+  <a href="https://github.com/amsihg/alertness-test">Source code on GitHub</a>
+</footer>
+
+<dialog class="stage" id="stage" aria-labelledby="stage-title" tabindex="-1">
+  <div class="ready" id="ready">
+    <h2 id="stage-title">3-minute test</h2>
+    <ul>
+      <li>Press the <strong>space bar</strong> or <strong>tap anywhere</strong> as soon as the counter appears.</li>
+      <li>Do not press early. That counts as a false start.</li>
+      <li>Use the same finger each time, and let go after each press.</li>
+      <li>Sit somewhere quiet and keep this page in view. Leaving it stops the test and saves nothing.</li>
+      <li>Keep the sound on low. A tone plays if you do not respond for 30 seconds.</li>
+    </ul>
+    <div class="actions">
+      <button class="btn solid" type="button" id="begin">Begin</button>
+      <button class="btn" type="button" id="cancel">Cancel</button>
+    </div>
+  </div>
+  <div class="run" id="run" hidden>
+    <button class="stop" type="button" id="stop">Stop test</button>
+    <div class="box"><span id="counter"></span></div>
+    <p class="hint" id="hint"></p>
+  </div>
+</dialog>
+</body>
+</html>
