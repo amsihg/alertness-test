@@ -15,6 +15,7 @@ export function inputTime(event) {
 
 class Tone {
   constructor() {
+    this.on = false;
     try {
       this.context = new AudioContext();
       this.gain = this.context.createGain();
@@ -30,6 +31,8 @@ class Tone {
     }
   }
   set(on) {
+    if (on === this.on) return;
+    this.on = on;
     if (this.context) this.gain.gain.setTargetAtTime(on ? 0.12 : 0, this.context.currentTime, 0.01);
   }
   close() {
