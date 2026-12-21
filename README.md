@@ -2,9 +2,9 @@
 
 A browser version of the Psychomotor Vigilance Task (PVT), the reaction-time test sleep researchers use to measure fatigue. You can take it at [alert.gabrielamsih.com](https://alert.gabrielamsih.com).
 
-![Six measures and a chart of reaction time across a 10-minute session](docs/screenshot.png)
+## Why I built it
 
-The screenshot is the site's built-in example, which is simulated data.
+Operator fatigue is a serious problem in defense, and the best tool for measuring it is a simple reaction-time test that usually lives in a lab. I built this to understand that test by implementing it myself, down to the timing.
 
 ## The test
 
@@ -20,6 +20,10 @@ The screen stays blank for a random few seconds, then a counter appears and star
 These rules come from the two papers listed below. [PROTOCOL.md](PROTOCOL.md) says where each one is from, how the results are calculated, and what I decided where the papers leave a gap.
 
 At the end you get the median, the mean reciprocal reaction time, lapses, false starts, the fastest and slowest 10%, and a chart of every response. Sessions are saved in your browser. You can compare two of the same length or download them as CSV.
+
+![Six measures and a chart of reaction time across a 10-minute session](docs/screenshot.png)
+
+The screenshot is the site's built-in example, which is simulated data.
 
 ## Timing
 
