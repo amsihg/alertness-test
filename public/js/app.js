@@ -4,12 +4,14 @@ import { drawChart, drawLegend, clock } from './chart.js';
 import { History } from './storage.js';
 import { sessionCsv, historyCsv } from './csv.js';
 import { exampleSession } from './example.js';
+import { comparable, compareRows } from './compare.js';
 import { runTest } from './stage.js';
 
 const $ = (id) => document.getElementById(id);
 const example = exampleSession();
 const history = new History();
 let current = example;
+let pair = null;
 
 const make = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
@@ -59,6 +61,8 @@ function timingText(session) {
   return parts.join(' ');
 }
 
+const byDate = (sessions) => [...sessions].sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt));
+
 const RESULT_NAMES = { response: 'Response', timeout: 'No response, lapse', 'false-start': 'False start', held: 'Held too long, left out' };
 
 function showSession(session) {
@@ -91,7 +95,7 @@ function showSession(session) {
 }
 
 function showHistory() {
-  const sessions = [...history.sessions].sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt));
+  const sessions = byDate(history.sessions);
   $('sessions').hidden = $('history-actions').hidden = sessions.length === 0;
   let note = sessions.length
     ? 'Saved only in this browser. Compare sessions of the same length, taken on the same device.'
@@ -132,6 +136,48 @@ function showHistory() {
       ),
     );
   }));
+  showCompare();
+}
+
+function fillPicker(select, sessions, chosen) {
+  select.replaceChildren(...sessions.map((s) => make('option', {
+    value: s.id, textContent: `${when(s)}, ${MODES[s.mode].durationMs / 60000} minutes`, selected: s === chosen,
+  })));
+}
+
+// Starts with the two latest sessions of the same length, older one first.
+function showCompare(firstId, secondId) {
+  const sessions = byDate(comparable(history.sessions));
+  $('compare').hidden = sessions.length === 0;
+  pair = null;
+  if (!sessions.length) return;
+
+  const second = sessions.find((s) => s.id === secondId);
+  const first = sessions.find((s) => s.id === firstId) ??
+    sessions.find((s) => s !== (second ?? sessions[0]) && s.mode === (second ?? sessions[0]).mode);
+  const others = sessions.filter((s) => s !== first && s.mode === first.mode);
+  pair = [first, others.includes(second) ? second : others[0]];
+
+  fillPicker($('first-session'), sessions, pair[0]);
+  fillPicker($('second-session'), others, pair[1]);
+  const [a, b] = pair.map((s) => s.input);
+  $('compare-note').textContent = a && b && a !== b
+    ? 'These sessions used different inputs, which changes the timing delay. Part of the difference may come from that.'
+    : 'Two sessions can differ by chance, so look for a pattern over several. Compare sessions taken on the same device.';
+  $('compare-rows').replaceChildren(...compareRows(...pair).map((r) => make('tr', {},
+    Object.assign(make('th', { textContent: r.name }), { scope: 'row' }),
+    make('td', { className: 'num', textContent: r.first }),
+    make('td', { className: 'num', textContent: r.second }),
+    make('td', { className: 'num', textContent: r.change }),
+  )));
+  drawPair();
+}
+
+function drawPair() {
+  if (!pair) return;
+  const both = pair.flatMap((s) => s.trials);
+  drawChart($('first-chart'), pair[0].trials, MODES[pair[0].mode], both);
+  drawChart($('second-chart'), pair[1].trials, MODES[pair[1].mode], both);
 }
 
 // Deleting takes a second press on the same button instead of a pop-up.
@@ -207,15 +253,22 @@ $('clear-history').addEventListener('click', (event) => confirmThen(event.curren
   $('history-title').focus();
 }));
 
-let chartWidth = 0;
-new ResizeObserver(([entry]) => {
-  const width = Math.round(entry.contentRect.width);
-  if (width === chartWidth) return;
-  chartWidth = width;
-  drawChart($('chart'), current.trials, MODES[current.mode]);
-}).observe($('chart'));
+$('first-session').addEventListener('change', (event) => showCompare(event.target.value, $('second-session').value));
+$('second-session').addEventListener('change', (event) => showCompare($('first-session').value, event.target.value));
+
+function redrawOnResize(holder, draw) {
+  let known = 0;
+  new ResizeObserver(([entry]) => {
+    const width = Math.round(entry.contentRect.width);
+    if (!width || width === known) return;
+    known = width;
+    draw();
+  }).observe(holder);
+}
+redrawOnResize($('chart'), () => drawChart($('chart'), current.trials, MODES[current.mode]));
+redrawOnResize($('first-chart'), drawPair);
 
 $('result').hidden = $('history').hidden = false;
-const latest = [...history.sessions].sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))[0];
+const [latest] = byDate(history.sessions);
 showSession(latest ?? example);
 showHistory();

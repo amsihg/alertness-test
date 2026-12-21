@@ -22,13 +22,14 @@ function scaleTop(rts, lapseMs) {
   return Math.min(1000, Math.max(600, Math.ceil(slowest / 100) * 100));
 }
 
-export function drawChart(holder, trials, mode) {
+// Two charts can share a scale by passing the trials of both as scaleTrials.
+export function drawChart(holder, trials, mode, scaleTrials = trials) {
   const points = trials.filter(isValid);
   holder.replaceChildren();
   if (!points.length) return;
 
   const width = Math.max(260, Math.round(holder.clientWidth));
-  const top = scaleTop(points.map((p) => p.rt), mode.lapseMs);
+  const top = scaleTop(scaleTrials.filter(isValid).map((p) => p.rt), mode.lapseMs);
   const end = Math.max(mode.durationMs, ...points.map((p) => p.shownAt));
   const x = (ms) => MARGIN.left + (ms / end) * (width - MARGIN.left - MARGIN.right);
   const y = (rt) => {

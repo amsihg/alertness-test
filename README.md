@@ -16,7 +16,7 @@ The screenshot shows the built-in example, which is simulated data.
 
 You pick the 3-minute or the 10-minute test. The screen stays blank for a random few seconds, then a counter appears and starts running. You press the space bar or tap as soon as you see it. The counter stops, shows your time, and the wait starts again.
 
-At the end you get six measures and a chart of every response, so you can see whether you slowed down. Your sessions are saved in your browser and you can download them as CSV. Nothing is sent anywhere.
+At the end you get six measures and a chart of every response, so you can see whether you slowed down. Your sessions are saved in your browser, where you can compare any two of the same length or download them as CSV. Nothing is sent anywhere.
 
 ### The two tests
 
@@ -48,6 +48,7 @@ It is a static site in plain HTML, CSS and JavaScript modules. It has no build s
 | `public/js/score.js` | Every result formula |
 | `public/js/stage.js` | The test screen: animation frames, key and touch input, warning tone |
 | `public/js/chart.js` | The SVG chart |
+| `public/js/compare.js` | The changes between two sessions |
 | `public/js/storage.js`, `csv.js` | Browser history and downloads |
 | `public/js/example.js` | The simulated example, produced by the real engine |
 | `public/js/app.js` | Connects everything to the page |

@@ -71,7 +71,7 @@ I do not show the 10-minute figures as a range. They come from different softwar
 
 ## Known limits of the 3-minute test
 
-The 3-minute test is less sensitive than the 10-minute test. Its effect sizes were 22.7% smaller on average in the original study [2]. A later study of 83 adults found that the two tests often did not track each other closely and concluded that they are not interchangeable [7]. The history table labels each session with its length, and the page says to compare only sessions of the same length.
+The 3-minute test is less sensitive than the 10-minute test. Its effect sizes were 22.7% smaller on average in the original study [2]. A later study of 83 adults found that the two tests often did not track each other closely and concluded that they are not interchangeable [7]. The history table labels each session with its length, and the comparison only pairs sessions of the same length.
 
 ## Other sources
 

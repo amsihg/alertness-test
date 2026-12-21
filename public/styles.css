@@ -127,6 +127,17 @@ th:last-child, td:last-child { padding-right: 0; }
 .link { appearance: none; padding: .6rem .1rem; margin-left: 1.1rem; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--mute); text-decoration-thickness: 1px; text-underline-offset: .2em; cursor: pointer; }
 .link:hover { text-decoration-color: currentColor; }
 
+#compare h3 { margin-top: 2.75rem; }
+#compare h3 + .note { margin-top: .35rem; }
+.pickers { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.25rem; }
+.pickers label { display: grid; gap: .35rem; color: var(--soft); font-size: .92rem; min-width: 0; }
+select { min-height: 2.75rem; max-width: 100%; padding: .5rem .75rem; border: 1px solid var(--mute); border-radius: 0; background: var(--bg); color: var(--text); font: 400 1rem var(--sans); }
+.compare { margin-top: 1.5rem; }
+.compare tbody th { color: var(--text); font-size: 1rem; }
+.compare td:not(:last-child) { white-space: nowrap; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem clamp(2rem, 6vw, 5rem); margin-top: 1.75rem; }
+.pair > div { min-width: 0; }
+
 .split { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: 1rem clamp(2rem, 5vw, 5rem); }
 
 .prose { max-width: 44rem; color: var(--soft); }
@@ -165,7 +176,7 @@ th:last-child, td:last-child { padding-right: 0; }
 .stop:hover { color: var(--text); }
 
 @media (max-width: 44rem) {
-  .modes, .metrics, .split { grid-template-columns: 1fr; }
+  .modes, .metrics, .split, .pair { grid-template-columns: 1fr; }
   .mode:first-child { padding-right: 0; }
   .mode + .mode { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; margin-top: 1.75rem; }
 
@@ -182,6 +193,7 @@ th:last-child, td:last-child { padding-right: 0; }
 @media (max-width: 30rem) {
   .bar nav { gap: 1.25rem; }
   .actions .btn { width: 100%; }
-  .trials { font-size: .88rem; }
-  .trials th, .trials td { padding-right: .5rem; }
+  .trials, .compare, .compare tbody th { font-size: .88rem; }
+  :is(.trials, .compare) :is(th, td):not(:last-child) { padding-right: .6rem; }
+  .pickers label, .pickers select { width: 100%; }
 }

@@ -97,6 +97,23 @@
       <button class="btn" type="button" id="download-history">Download history as CSV</button>
       <button class="btn" type="button" id="clear-history">Delete all history</button>
     </div>
+
+    <div id="compare" hidden>
+      <h3 id="compare-title">Compare two sessions</h3>
+      <p class="note" id="compare-note"></p>
+      <div class="pickers">
+        <label>First session <select id="first-session"></select></label>
+        <label>Second session <select id="second-session"></select></label>
+      </div>
+      <table class="compare" aria-labelledby="compare-title">
+        <thead><tr><th scope="col">Measure</th><th scope="col" class="num">First</th><th scope="col" class="num">Second</th><th scope="col" class="num">Change</th></tr></thead>
+        <tbody id="compare-rows"></tbody>
+      </table>
+      <div class="pair">
+        <div><p class="note">First session</p><div class="chart" id="first-chart"></div></div>
+        <div><p class="note">Second session</p><div class="chart" id="second-chart"></div></div>
+      </div>
+    </div>
   </section>
 
   <section class="sec split" id="about" aria-labelledby="about-title">
