@@ -121,7 +121,7 @@ export function runTest(modeId) {
         id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
         mode: mode.id,
         startedAt,
-        input: inputs.size === 1 ? [...inputs][0] : 'mixed',
+        input: inputs.size > 1 ? 'mixed' : [...inputs][0] ?? null,
         frameMs: Math.round(median(frameGaps) * 10) / 10,
         trials: engine.trials,
       };
@@ -179,6 +179,8 @@ export function runTest(modeId) {
 
     const quit = () => finish({ reason: running ? 'You stopped the test early. Nothing was saved.' : '' });
     listen(stage, 'cancel', (event) => { event.preventDefault(); quit(); });
+    // Android's back gesture can close a dialog without sending cancel first.
+    listen(stage, 'close', quit);
     listen($('stop'), 'click', quit);
     listen($('cancel'), 'click', quit);
     listen($('begin'), 'click', begin);

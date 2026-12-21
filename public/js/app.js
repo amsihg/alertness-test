@@ -41,7 +41,9 @@ function trendText(session, mode) {
   const change = gap === 0 ? 'no change' : `${Math.abs(gap)} ms ${gap > 0 ? 'slower' : 'faster'}`;
   const span = minutes === 3 ? ['first minute', 'last minute'] : ['first third', 'last third'];
   return `The median went from ${ms(first)} ms in the ${span[0]} to ${ms(last)} ms in the ${span[1]}: ${change}. ` +
-    'Slowing during a test is a common sign of fatigue, but one session is not proof of it.';
+    (gap > 0
+      ? 'Slowing during a test can be a sign of fatigue, but one session is not proof of it.'
+      : 'One session is not enough to judge fatigue.');
 }
 
 function timingText(session) {
@@ -50,8 +52,8 @@ function timingText(session) {
   const parts = [];
   if (session.frameMs) parts.push(`Your screen refreshed every ${session.frameMs} ms.`);
   if (late !== null) parts.push(`${late === 0 ? 'No counters' : `${late} of ${plural(counters, 'counter')}`} reached the screen late.`);
-  const input = { keyboard: 'the keyboard', touch: 'touch', mouse: 'the mouse' }[session.input] ?? 'more than one input';
-  parts.push(`You responded with ${input}.`);
+  const input = { keyboard: 'the keyboard', touch: 'touch', mouse: 'the mouse', mixed: 'more than one input' }[session.input];
+  if (input) parts.push(`You responded with ${input}.`);
   if (session.trials.some((t) => t.type === 'held')) {
     parts.push(`${plural(session.trials.filter((t) => t.type === 'held').length, 'press')} held for 3 seconds or more left out.`);
   }
@@ -134,6 +136,8 @@ function showHistory() {
 }
 
 // Deleting takes a second press on the same button instead of a pop-up.
+// Pressing or focusing anything else resets it. Blur is no use here: Safari
+// moves focus off a button as soon as it is clicked.
 function confirmThen(button, question, action) {
   if (button.dataset.armed) return action();
   const original = button.textContent;
@@ -141,11 +145,17 @@ function confirmThen(button, question, action) {
   button.dataset.armed = 'yes';
   button.textContent = question;
   button.removeAttribute('aria-label');
-  button.addEventListener('blur', () => {
+
+  const reset = (event) => {
+    if (button.contains(event.target)) return;
+    document.removeEventListener('pointerdown', reset);
+    document.removeEventListener('focusin', reset);
     delete button.dataset.armed;
     button.textContent = original;
     if (label) button.setAttribute('aria-label', label);
-  }, { once: true });
+  };
+  document.addEventListener('pointerdown', reset);
+  document.addEventListener('focusin', reset);
 }
 
 function goTo(id) {
