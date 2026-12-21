@@ -56,7 +56,8 @@ test('full storage is reported and keeps the session in memory', () => {
 
 test('damaged entries are dropped and good ones kept', () => {
   for (const text of ['{', '"x"', 'null', '{"a":1}']) assert.deepEqual(new History(() => fakeStorage(text)).sessions, []);
-  const mixed = [session('good'), null, { ...session('b'), mode: 'toString' }, { ...session('c'), trials: [{ type: 'response', rt: 'x' }] }];
+  const mixed = [session('good'), null, { ...session('b'), mode: 'toString' }, { ...session('c'), trials: [{ type: 'response', rt: 'x' }] },
+    { ...session('empty'), trials: [] }, { ...session('early'), trials: [{ type: 'false-start', rt: null }] }];
   assert.deepEqual(new History(() => fakeStorage(JSON.stringify(mixed))).sessions.map((s) => s.id), ['good']);
 });
 

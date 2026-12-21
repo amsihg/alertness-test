@@ -1,4 +1,5 @@
 import { MODES } from './protocol.js';
+import { isValid } from './score.js';
 
 const KEY = 'alertness-test.sessions';
 const TYPES = ['response', 'timeout', 'false-start', 'held'];
@@ -10,7 +11,8 @@ const isTrial = (t) =>
 
 const isSession = (s) =>
   s && typeof s.id === 'string' && Object.hasOwn(MODES, s.mode) &&
-  !Number.isNaN(Date.parse(s.startedAt)) && Array.isArray(s.trials) && s.trials.every(isTrial);
+  !Number.isNaN(Date.parse(s.startedAt)) && Array.isArray(s.trials) &&
+  s.trials.every(isTrial) && s.trials.some(isValid);
 
 // localStorage can be missing, blocked, full or edited by hand. When it does
 // not work, history still lasts until the page is closed.

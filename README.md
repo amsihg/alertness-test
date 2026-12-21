@@ -49,6 +49,8 @@ It is a static site in plain HTML, CSS and JavaScript modules. It has no build s
 | `public/js/stage.js` | The test screen: animation frames, key and touch input, warning tone |
 | `public/js/chart.js` | The SVG chart |
 | `public/js/storage.js`, `csv.js` | Browser history and downloads |
+| `public/js/example.js` | The simulated example, produced by the real engine |
+| `public/js/app.js` | Connects everything to the page |
 
 Timing works like this:
 
@@ -69,7 +71,7 @@ npm test
 
 What I checked:
 
-- Unit tests cover every protocol rule and every formula, with answers worked out by hand.
+- Unit tests cover the timing and scoring rules and every formula, with answers worked out by hand.
 - I ran complete 3-minute and 10-minute sessions in real time with automated key presses and taps, in Chromium and WebKit. I compared every result with reaction times recorded separately from the app.
 
 What it cannot do:
