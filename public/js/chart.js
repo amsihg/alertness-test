@@ -72,17 +72,7 @@ export function drawChart(holder, trials, mode) {
   }
   svg.append(el('path', { class: 'trace', d: steps.map((s, i) => `${i ? 'L' : 'M'}${x(s.at)} ${y(s.median)}`).join('') }));
 
-  // Drawn last with a background so dots never run through the words.
-  const name = `Lapse line, ${mode.lapseMs} ms`;
-  const label = el('text', { class: 'label', x: width - MARGIN.right - 4, y: limitY - 8, 'text-anchor': 'end' }, name);
-  const plate = el('rect', { fill: '#0b0b0c' });
-  svg.append(plate, label);
   holder.append(svg);
-  const box = label.getBBox();
-  for (const [key, value] of Object.entries({ x: box.x - 4, y: box.y, width: box.width + 8, height: box.height })) {
-    plate.setAttribute(key, value);
-  }
-
   addReadout(holder, svg, points, mode, x, y, width, top);
 }
 
@@ -157,6 +147,7 @@ export function drawLegend(holder, mode) {
     item(el('circle', { class: 'dot', cx: 11, cy: 7, r: 4 }), 'Response'),
     item(el('path', { class: 'lapse', d: diamond(11, 7) }), 'Lapse'),
     item(el('path', { class: 'trace', d: 'M2 7H20' }), `Median of each ${per}`),
+    item(el('path', { class: 'limit', d: 'M0 7H22' }), `Lapse threshold, ${mode.lapseMs} ms`),
   );
 }
 
