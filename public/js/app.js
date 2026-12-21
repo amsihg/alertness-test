@@ -54,9 +54,8 @@ function timingText(session) {
   if (late !== null) parts.push(`${late === 0 ? 'No counters' : `${late} of ${plural(counters, 'counter')}`} reached the screen late.`);
   const input = { keyboard: 'the keyboard', touch: 'touch', mouse: 'the mouse', mixed: 'more than one input' }[session.input];
   if (input) parts.push(`You responded with ${input}.`);
-  if (session.trials.some((t) => t.type === 'held')) {
-    parts.push(`${plural(session.trials.filter((t) => t.type === 'held').length, 'press')} held for 3 seconds or more left out.`);
-  }
+  const held = session.trials.filter((t) => t.type === 'held').length;
+  if (held) parts.push(`Left out because the button was held for 3 seconds or more: ${held}.`);
   return parts.join(' ');
 }
 
