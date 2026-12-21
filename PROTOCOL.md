@@ -17,7 +17,7 @@ The two main sources are the papers that define the tests:
 | Lapse | 500 ms or slower | 355 ms or slower | [1], [2] |
 | False start | Response with no counter showing, or faster than 100 ms | Same | [1], [2] |
 | No response | Counter stops at 30 s, a sound plays, scored as a 30,000 ms lapse | Same | [1], [2] |
-| Button held for 3 s | Warning and sound until release, response excluded, new interval starts on release | Same | [1], [2] |
+| Button held for 3 s | Response excluded, warning and sound until release, new interval starts on release | Response excluded | [1], [2] |
 
 ## How the results are calculated
 
@@ -46,8 +46,9 @@ The papers do not settle these points, or a browser forces a choice.
 5. **Size of the 10% groups.** I take 10% of the valid responses, round to the nearest whole number, and use at least one.
 6. **One response button.** The original device could register the wrong button. Here the space bar, a tap and a mouse click all count as the response. Other keys are ignored, and Escape stops the test.
 7. **Holding the button through an interval.** If you are still pressing when the next counter is due, the counter waits and a new interval starts when you let go. Without this the counter would appear while you could not respond to it.
-8. **Interrupted tests are thrown away.** Browsers pause animation in hidden tabs, so leaving the page or switching windows stops the test and saves nothing.
-9. **Look of the display.** The lab version shows a yellow counter in a red box. Mine is light text in an outlined box on black. I kept the counter, the box and the feedback, and changed only the colors.
+8. **Held button in the 3-minute test.** Paper [2] says only that the response is excluded. I use the warning, sound and restart from [1] in both tests.
+9. **Interrupted tests are thrown away.** Browsers pause animation in hidden tabs, so leaving the page or switching windows stops the test and saves nothing.
+10. **Look of the display.** The lab version shows a yellow counter in a red box. Mine is light text in an outlined box on black. I kept the counter, the box and the feedback, and changed only the colors.
 
 ## Timing
 
